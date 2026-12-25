@@ -840,6 +840,12 @@ section[data-page="t11"] .topic-num, section[data-page="t12"] .topic-num, sectio
 .tw-score{ font-family:var(--kai); font-size:17px; color:var(--jade); }
 @media (max-width:760px){ .tw-setup{ grid-template-columns:1fr; } }
 @media print{ .tw-setup,.tw-clock{ display:none!important; } }
+.dl-links{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin-top:8px; }
+.dl-link{ display:flex; flex-direction:column; gap:2px; padding:12px 14px; border:1px solid var(--line, #C6C9BD); border-radius:8px; background:var(--card, #FAF9F4); text-decoration:none; color:inherit; transition:border-color .15s, transform .15s; }
+.dl-link b{ color:var(--jade, #2E6A58); }
+.dl-link span{ font-size:.86em; opacity:.75; }
+.dl-link:hover{ border-color:var(--jade, #2E6A58); transform:translateY(-1px); }
+.dl-link::after{ content:"開啟 ↗"; font-size:.8em; color:var(--jade, #2E6A58); margin-top:4px; }
 </style>
 <noscript><style>.intro-screen{ display:none; }</style></noscript>
 </head>
@@ -7345,6 +7351,14 @@ section[data-page="t11"] .topic-num, section[data-page="t12"] .topic-num, sectio
     <div class="info-card"><span class="ik">形式</span><b>期末考・申論兩題</b><span>寫出論點、課堂證據、結論</span></div>
     <div class="info-card"><span class="ik">範圍</span><b>12/17、12/24 兩堂</b><span>主題十四、十五・課堂講授</span></div>
     <div class="info-card"><span class="ik">核心</span><b>祈禱與犧牲・家庭宗教</b><span>羅馬人怎麼和神溝通？家庭的婚、生、死如何維繫家族？</span></div>
+  </div>
+  <div class="box lecture dl-box">
+    <div class="box-label">講義下載｜Google 雲端硬碟</div>
+    <p>整學期的課程筆記與期末考準備講義都放在雲端，點下方連結即可線上閱讀或下載 PDF。</p>
+    <div class="dl-links">
+      <a class="dl-link" href="https://drive.google.com/file/d/1w559s388eOfvTRt_G57sTq7rZ0L7FzU0/view?usp=sharing" target="_blank" rel="noopener"><b>學期課程筆記（全）</b><span>第一到十五部完整筆記・155 頁 PDF</span></a>
+      <a class="dl-link" href="https://drive.google.com/file/d/1GvQb6EufLKzOC567rvD0m1Wse1p-b0le/view?usp=sharing" target="_blank" rel="noopener"><b>期末考準備與猜題</b><span>重點地圖、易中難 15 題申論擬答・15 頁 PDF</span></a>
+    </div>
   </div>
   <div class="box tip">
     <div class="box-label">考前十分鐘檢查</div>
