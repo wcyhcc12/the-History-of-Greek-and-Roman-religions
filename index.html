@@ -120,6 +120,7 @@ ruby rt{ font-size:.5em; color:var(--ink2); font-family:var(--song); font-weight
   transform-origin:top right; animation:menuIn .18s ease-out;
 }
 .menu-panel[hidden]{ display:none; }
+@media (min-width:761px){ .menu-panel{ max-height:calc(100vh - var(--nav-h) - 24px); max-height:calc(100dvh - var(--nav-h) - 24px); overflow-y:auto; overscroll-behavior:contain; } }
 @keyframes menuIn{ from{ opacity:0; transform:translateY(-6px) scale(.98); } to{ opacity:1; transform:none; } }
 .menu-head{ font-family:var(--kai); font-size:13px; color:var(--ink2); letter-spacing:.08em; padding:4px 12px 6px; }
 .tabs{ list-style:none; margin:0; padding:0; display:grid; gap:2px; }
@@ -136,7 +137,7 @@ ruby rt{ font-size:.5em; color:var(--ink2); font-family:var(--song); font-weight
 .tabs a[aria-current="page"]::before{ content:""; position:absolute; left:0; top:9px; bottom:9px; width:3px; border-radius:2px; background:var(--cin); }
 @media (max-width:760px){
   .nav-row{ gap:10px; }
-  .menu-panel{ position:fixed; left:12px; right:12px; width:auto; top:calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 6px); max-height:calc(100vh - var(--nav-h) - 24px); overflow-y:auto; }
+  .menu-panel{ position:fixed; left:12px; right:12px; width:auto; top:calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 6px); max-height:calc(100vh - var(--nav-h) - 24px); max-height:calc(100dvh - var(--nav-h) - env(safe-area-inset-top, 0px) - 24px); overflow-y:auto; overscroll-behavior:contain; }
 }
 @media (max-width:420px){
   .brand{ font-size:17px; }
@@ -615,6 +616,8 @@ html.intro-on.intro-reveal .site-nav, html.intro-on.intro-reveal main, html.intr
   transition:opacity .85s ease, transform .85s cubic-bezier(.22,.8,.25,1);
 }
 html.intro-lock, html.intro-lock body{ overflow:hidden; }
+.intro-screen{ cursor:pointer; }
+.intro-skip{ position:absolute; left:50%; bottom:calc(28px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); font-family:var(--kai); font-size:13px; color:var(--ink2); letter-spacing:.1em; opacity:.7; white-space:nowrap; pointer-events:none; }
 @media (max-width:760px){ .deco.mh{ display:none; } }
 @media (prefers-reduced-motion: reduce){
   .deco, .deco > i{ animation:none!important; opacity:1; transform:none!important; }
@@ -874,8 +877,7 @@ section[data-page="t11"] .topic-num, section[data-page="t12"] .topic-num, sectio
   <div class="intro-brand">
     <p class="hero-title">古希臘羅馬宗教史</p>
     <p class="hero-tag">115-1 古希臘羅馬宗教史｜COURSE NOTES</p>
-  </div>
-</div>
+  </div><div class="intro-skip">點一下略過</div></div>
 <a class="skip" href="#/home" id="skipLink">跳至主要內容</a>
 
 <!-- =========================================================
@@ -8701,6 +8703,10 @@ section[data-page="t11"] .topic-num, section[data-page="t12"] .topic-num, sectio
       }
     };
     root.classList.add('intro-lock', 'intro-on');
+    const skip = () => { if (done) return; root.classList.add('intro-reveal'); finish(); };
+    el.addEventListener('click', skip);
+    el.addEventListener('touchstart', skip, { passive: true });
+    document.addEventListener('keydown', function onKey() { document.removeEventListener('keydown', onKey); skip(); });
     if (reduceMotion) {
       later(() => el.classList.add('is-in'), 20);
       later(() => { el.classList.add('fade-out'); root.classList.add('intro-reveal'); }, 160);
